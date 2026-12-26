@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nossos 6 Meses • 27/12/2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --azul-card: rgba(10, 25, 48, 0.92);
+            --azul-borda: rgba(135, 206, 250, 0.25);
+            --azul-bebe: #bfe3ff;
+            --azul-destaque: #4ea8de;
+            --branco: #f0f8ff;
+            --texto-suave: #b9cde0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(circle at center top, #0c2345 0%, #050f20 55%, #02060e 100%);
+            background-attachment: fixed;
+            color: var(--branco);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Lírios nas laterais */
+        .side-lily-wrap {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            width: 280px;
+            pointer-events: none;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .side-lily-wrap.left { left: -20px; }
+        .side-lily-wrap.right { right: -20px; transform: scaleX(-1); }
+
+        .side-lily-img {
+            width: 100%;
+            height: 90vh;
+            object-fit: cover;
+            object-position: center;
+            mix-blend-mode: screen;
+            opacity: 0.78;
+        }
+
+        .lily-fallback {
+            width: 190px;
+            height: auto;
+            opacity: 0.65;
+            filter: drop-shadow(0 0 18px rgba(78, 168, 222, 0.45));
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 45px 20px 90px;
+            text-align: center;
+        }
+
+        header { margin-bottom: 30px; }
+
+        .date-badge {
+            display: inline-block;
+            background: rgba(78, 168, 222, 0.16);
+            border: 1px solid rgba(191, 227, 255, 0.38);
+            color: var(--azul-bebe);
+            padding: 7px 20px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            letter-spacing: 2.2px;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.9rem;
+            font-weight: 400;
+            color: var(--azul-bebe);
+            text-shadow: 0 0 18px rgba(78, 168, 222, 0.5);
+            margin-bottom: 10px;
+        }
+
+        .subtitle { font-size: 1rem; color: var(--texto-suave); font-weight: 300; }
+
+        .hero-lily {
+            margin: 22px auto 10px;
+            max-width: 240px;
+            text-align: center;
+        }
+
+        .hero-lily img {
+            width: 100%;
+            border-radius: 16px;
+            mix-blend-mode: screen;
+            opacity: 0.92;
+        }
+
+        .counter-box {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 28px 0 36px;
+        }
+
+        .time-unit {
+            background: var(--azul-card);
+            border: 1px solid var(--azul-borda);
+            border-radius: 16px;
+            padding: 15px 18px;
+            min-width: 88px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        .time-unit span {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--azul-bebe);
+        }
+
+        .time-unit label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--texto-suave);
+        }
+
+        .open-btn {
+            background: linear-gradient(135deg, #2b86d6, #114b8c);
+            color: #fff;
+            border: 1px solid rgba(191, 227, 255, 0.4);
+            padding: 16px 36px;
+            font-size: 1.05rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(43, 134, 214, 0.45);
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .open-btn:hover { transform: translateY(-2px); opacity: 0.95; }
+
+        .secondary-btn {
+            display: block;
+            margin: 0 auto;
+            background: rgba(78, 168, 222, 0.16);
+            border: 1px solid var(--azul-bebe);
+            color: var(--azul-bebe);
+            padding: 11px 26px;
+            border-radius: 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .secondary-btn:hover { background: var(--azul-bebe); color: #051224; }
+
+        .card {
+            background: var(--azul-card);
+            border: 1px solid var(--azul-borda);
+            border-radius: 22px;
+            padding: 36px 30px;
+            margin-top: 28px;
+            text-align: left;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--azul-destaque), var(--azul-bebe), transparent);
+        }
+
+        .hidden { display: none; }
+        .fade-in { animation: fadeInUp 0.55s ease forwards; }
+
+        .card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--azul-bebe);
+            margin-bottom: 18px;
+            text-align: center;
+        }
+
+        .card p {
+            font-size: 1rem;
+            line-height: 1.85;
+            color: #e4f0fb;
+            margin-bottom: 16px;
+            font-weight: 300;
+        }
+
+        .card p strong { color: var(--azul-bebe); font-weight: 600; }
+
+        .signature {
+            text-align: right;
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.1rem;
+            color: var(--azul-bebe);
+            margin-top: 22px;
+        }
+
+        /* Constelações */
+        .constellations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin-top: 12px;
+        }
+
+        .constellation-box {
+            background: rgba(3, 11, 24, 0.92);
+            border: 1px solid rgba(135, 206, 250, 0.28);
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .constellation-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.12rem;
+            color: var(--azul-bebe);
+            margin-bottom: 4px;
+        }
+
+        .constellation-date {
+            font-size: 0.78rem;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+            color: var(--azul-destaque);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .sky-canvas {
+            width: 100%;
+            height: 220px;
+            border-radius: 12px;
+            display: block;
+            background: radial-gradient(circle at 50% 35%, #112d57 0%, #061224 72%, #020711 100%);
+            border: 1px solid rgba(191, 227, 255, 0.16);
+            cursor: crosshair;
+        }
+
+        .constellation-caption {
+            margin-top: 10px;
+            margin-bottom: 0;
+            font-size: 0.86rem;
+            color: var(--texto-suave);
+            line-height: 1.5;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 14px;
+            margin-top: 10px;
+        }
+
+        .photo-slot {
+            background: rgba(5, 18, 36, 0.85);
+            border: 1px solid rgba(191, 227, 255, 0.25);
+            border-radius: 14px;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .photo-slot img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 10px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .photo-slot span { font-size: 0.82rem; color: var(--texto-suave); display: block; padding-bottom: 4px; }
+
+        .reason-box {
+            text-align: center;
+            background: rgba(5, 18, 36, 0.85);
+            border: 1px solid rgba(191, 227, 255, 0.22);
+            border-radius: 16px;
+            padding: 24px 20px;
+            margin: 18px 0 20px;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #reasonText {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.15rem;
+            color: #e8f4ff;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .quiz-question { font-weight: 500; color: var(--branco); margin-bottom: 14px; text-align: center; }
+        .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+
+        .quiz-btn {
+            background: rgba(5, 18, 36, 0.85);
+            border: 1px solid rgba(191, 227, 255, 0.3);
+            color: var(--branco);
+            padding: 12px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.92rem;
+            text-align: left;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .quiz-btn:hover { border-color: var(--azul-bebe); background: rgba(20, 48, 86, 0.85); }
+        .quiz-btn.correct { background: rgba(46, 160, 67, 0.35); border-color: #3fb950; }
+        .quiz-btn.wrong { background: rgba(248, 81, 73, 0.25); border-color: #f85149; }
+
+        #quizFeedback { text-align: center; margin-top: 14px; font-size: 0.92rem; color: var(--azul-bebe); min-height: 22px; }
+
+        .timeline { position: relative; margin-top: 15px; padding-left: 24px; border-left: 2px solid rgba(135, 206, 250, 0.35); }
+        .timeline-item { position: relative; margin-bottom: 24px; }
+        .timeline-item:last-child { margin-bottom: 0; }
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -31px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--azul-bebe);
+        }
+
+        .timeline-date { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.2px; color: var(--azul-destaque); font-weight: 600; margin-bottom: 4px; }
+        .timeline-item h3 { font-family: 'Playfair Display', serif; font-size: 1.12rem; color: var(--branco); margin-bottom: 4px; }
+        .timeline-item p { font-size: 0.92rem; margin-bottom: 0; color: var(--texto-suave); }
+
+        .promise-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+        .promise-list li { background: rgba(5, 18, 36, 0.8); border-left: 3px solid var(--azul-destaque); padding: 12px 16px; border-radius: 0 12px 12px 0; font-size: 0.95rem; color: #e4f0fb; }
+
+        .song-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 18, 36, 0.85);
+            border: 1px solid rgba(191, 227, 255, 0.2);
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            text-decoration: none;
+            color: var(--branco);
+            transition: border-color 0.2s ease;
+        }
+
+        .song-item:hover { border-color: var(--azul-bebe); }
+        .song-info strong { display: block; font-size: 0.95rem; color: var(--azul-bebe); }
+        .song-info small { color: var(--texto-suave); font-size: 0.8rem; }
+        .song-play { font-size: 0.85rem; color: var(--azul-destaque); font-weight: 600; }
+
+        .coupons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 12px; }
+        .coupon { background: rgba(5, 18, 36, 0.85); border: 1px dashed rgba(191, 227, 255, 0.45); border-radius: 14px; padding: 18px 14px; text-align: center; cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease; }
+        .coupon:hover { border-color: var(--azul-bebe); transform: translateY(-2px); }
+        .coupon h4 { font-size: 0.98rem; color: var(--azul-bebe); margin-bottom: 6px; }
+        .coupon small { font-size: 0.8rem; color: var(--texto-suave); display: block; margin-bottom: 10px; }
+        .coupon-status { display: inline-block; font-size: 0.74rem; padding: 4px 12px; border-radius: 20px; background: rgba(78, 168, 222, 0.2); color: var(--azul-bebe); }
+        .coupon.claimed { opacity: 0.65; border-style: solid; border-color: #4ea8de; }
+        .coupon.claimed .coupon-status { background: #4ea8de; color: #030914; font-weight: 600; }
+
+        #hugMessage { margin-top: 18px; padding: 18px; border-radius: 14px; background: rgba(78, 168, 222, 0.14); border: 1px solid rgba(191, 227, 255, 0.35); text-align: center; font-style: italic; color: #eef7ff; }
+        .gift-card { background: rgba(8, 22, 44, 0.92); border: 1px dashed rgba(191, 227, 255, 0.42); }
+
+        footer { margin-top: 50px; font-size: 0.85rem; color: var(--texto-suave); opacity: 0.82; }
+        #imgNotice { margin-top: 8px; font-size: 0.78rem; color: #90caf9; }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 1120px) { .side-lily-wrap { width: 160px; } }
+        @media (max-width: 820px) { .side-lily-wrap { width: 110px; opacity: 0.45; } }
+        @media (max-width: 600px) {
+            h1 { font-size: 3rem; }
+            .card { padding: 26px 20px; }
+            .time-unit { min-width: 72px; padding: 12px 10px; }
+            .time-unit span { font-size: 1.55rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <g id="lily-outline">
+                <path d="M100 245 Q98 180 106 132" stroke="#4ea8de" stroke-width="5" fill="none" stroke-linecap="round"/>
+                <path d="M106 132 C74 105 36 96 18 62 C54 66 84 86 106 132Z" fill="#90caf9"/>
+                <path d="M106 132 C132 90 160 66 188 54 C170 90 144 114 106 132Z" fill="#64b5f6"/>
+                <path d="M106 132 C104 88 94 52 108 20 C126 52 126 90 106 132Z" fill="#bfe3ff"/>
+                <circle cx="106" cy="128" r="7" fill="#fff3b0"/>
+            </g>
+        </defs>
+    </svg>
+
+    <div class="side-lily-wrap left" aria-hidden="true">
+        <img src="image_dddbba.jpg" alt="Lírios azuis" class="side-lily-img lily-photo">
+        <svg class="lily-fallback hidden" viewBox="0 0 200 260"><use href="#lily-outline"/></svg>
+    </div>
+    <div class="side-lily-wrap right" aria-hidden="true">
+        <img src="image_dddbba.jpg" alt="Lírios azuis" class="side-lily-img lily-photo">
+        <svg class="lily-fallback hidden" viewBox="0 0 200 260"><use href="#lily-outline"/></svg>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="date-badge">27 / 12 / 2026 • 6 Meses</div>
+            <h1>Feliz 6 Meses, Meu Amor</h1>
+            <p class="subtitle">Um pedacinho da minha felicidade guardado em azul e lírios, só para você.</p>
+
+            <div class="hero-lily">
+                <img src="image_dddbba.jpg" alt="Lírios azuis" class="lily-photo">
+            </div>
+        </header>
+
+        <div class="counter-box">
+            <div class="time-unit"><span id="days">0</span><label>Dias</label></div>
+            <div class="time-unit"><span id="hours">00</span><label>Horas</label></div>
+            <div class="time-unit"><span id="minutes">00</span><label>Minutos</label></div>
+            <div class="time-unit"><span id="seconds">00</span><label>Segundos</label></div>
+        </div>
+
+        <button class="open-btn" id="openLetterBtn">Abrir minha surpresa 💙</button>
+
+        <div id="surpriseContent" class="hidden">
+            <section class="card fade-in">
+                <h2>Para a menina mais especial da minha vida</h2>
+                <p>Parece que foi ontem que a gente começou a escrever a nossa história, e hoje, nesse <strong>27/12/2026</strong>, já estamos completando <strong>seis meses juntos</strong>. Seis meses que mudaram completamente a cor dos meus dias e deixaram tudo mais leve, mais bonito e mais cheio de sentido.</p>
+                <p>Eu escolhi o azul e os lírios para esse cantinho porque me lembram você: a calma que você traz para a minha mente, a paz que eu sinto quando estou perto de você e a delicadeza que existe no seu jeito de ser. Assim como os lírios, você tem o dom de transformar qualquer lugar em algo muito mais bonito só por estar ali.</p>
+                <p>Obrigado por cada risada boba, por cada conversa, por cada abraço que me faz esquecer de todo o resto do mundo. Obrigado por me escolher todos os dias, por ter paciência comigo e por ser exatamente quem você é.</p>
+                <p>Se nesses primeiros 6 meses eu já fui tão feliz assim, eu nem consigo imaginar o quanto ainda vamos viver juntos daqui para frente. Eu te amo muito, mais do que qualquer texto ou tela consegue explicar.</p>
+                <div class="signature">Com todo o meu amor, sempre seu.</div>
+            </section>
+
+            <!-- Constelações -->
+            <section class="card fade-in">
+                <h2>Nossas Constelações</h2>
+                <p style="text-align: center; font-size: 0.9rem; color: var(--texto-suave);">
+                    Passe o mouse (ou toque) sobre cada céu para iluminar as estrelas.
+                </p>
+                <div class="constellations-grid">
+                    <div class="constellation-box">
+                        <h3>Quando eu comecei a falar com você</h3>
+                        <div class="constellation-date" id="firstTalkLabel">15 / 06 / 2026</div>
+                        <canvas id="skyFirstTalk" class="sky-canvas" width="320" height="220"></canvas>
+                        <p class="constellation-caption">O primeiro "oi" que mudou o rumo de tudo.</p>
+                    </div>
+                    <div class="constellation-box">
+                        <h3>Nosso primeiro beijo</h3>
+                        <div class="constellation-date">10 / 07 / 2026</div>
+                        <canvas id="skyFirstKiss" class="sky-canvas" width="320" height="220"></canvas>
+                        <p class="constellation-caption">A noite em que o céu pareceu ficar mais perto.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card fade-in">
+                <h2>Nossos Momentos</h2>
+                <p style="text-align: center; font-size: 0.9rem; color: var(--texto-suave);">
+                    (Basta salvar suas fotos na mesma pasta como <strong>foto1.jpeg</strong>, <strong>foto2.jpeg</strong> e <strong>foto3.jpeg</strong>)
+                </p>
+                <div class="photo-grid">
+                    <div class="photo-slot"><img src="foto1.jpeg" alt="Nossa foto 1" onerror="this.style.display='none'"><span>O meu sorriso favorito</span></div>
+                    <div class="photo-slot"><img src="foto2.jpeg" alt="Nossa foto 2" onerror="this.style.display='none'"><span>Onde tudo fica mais leve</span></div>
+                    <div class="photo-slot"><img src="foto3.jpeg" alt="Nossa foto 3" onerror="this.style.display='none'"><span>Minha melhor companhia</span></div>
+                </div>
+            </section>
+
+            <section class="card fade-in">
+                <h2>Motivos pelos quais eu te amo</h2>
+                <div class="reason-box"><p id="reasonText">"Clique no botão abaixo para descobrir mais um motivo..."</p></div>
+                <button class="secondary-btn" id="nextReasonBtn">Ver próximo motivo</button>
+            </section>
+
+            <section class="card fade-in">
+                <h2>Mini Quiz de 6 Meses</h2>
+                <div id="quizContainer">
+                    <p class="quiz-question" id="quizQuestion"></p>
+                    <div class="quiz-options" id="quizOptions"></div>
+                    <p id="quizFeedback"></p>
+                </div>
+            </section>
+
+            <section class="card fade-in">
+                <h2>Nossa Linha do Tempo</h2>
+                <div class="timeline">
+                    <div class="timeline-item"><div class="timeline-date">27 / 06 / 2026</div><h3>O nosso começo</h3><p>O dia em que tudo começou oficialmente e a minha vida ficou muito mais bonita.</p></div>
+                    <div class="timeline-item"><div class="timeline-date">10 / 07 / 2026</div><h3>Nosso primeiro beijo</h3><p>Um marco inesquecível que guardei para sempre.</p></div>
+                    <div class="timeline-item"><div class="timeline-date">27 / 12 / 2026</div><h3>6 Meses juntos</h3><p>Metade de um ano sendo o cara mais sortudo do mundo por ter você ao meu lado.</p></div>
+                </div>
+            </section>
+
+            <section class="card fade-in">
+                <h2>Minhas Promessas para Você</h2>
+                <ul class="promise-list">
+                    <li>Estar sempre ao seu lado, nos dias fáceis e nos dias difíceis.</li>
+                    <li>Continuar te escutando com atenção e cuidando de cada detalhe seu.</li>
+                    <li>Nunca deixar de te fazer rir e te lembrar o quanto você é incrível.</li>
+                    <li>Construir ainda muitas memórias bonitas juntos daqui para frente.</li>
+                </ul>
+            </section>
+
+            <section class="card fade-in">
+                <h2>Músicas que me lembram você</h2>
+                <a class="song-item" href="https://open.spotify.com/search/Homem%20Aranha%20Jorge%20Vercillo" target="_blank" rel="noopener noreferrer">
+                    <div class="song-info"><strong>Homem Aranha</strong><small>Jorge Vercillo • Spotify</small></div>
+                    <span class="song-play">Ouvir →</span>
+                </a>
+                <a class="song-item" href="https://open.spotify.com/search/Final%20Feliz" target="_blank" rel="noopener noreferrer">
+                    <div class="song-info"><strong>Final Feliz</strong><small>Spotify</small></div>
+                    <span class="song-play">Ouvir →</span>
+                </a>
+            </section>
+
+            <section class="card fade-in">
+                <h2>Seus Vales-Presente</h2>
+                <p style="text-align: center; font-size: 0.92rem; color: var(--texto-suave);">Clique em um vale para resgatar quando quiser:</p>
+                <div class="coupons-grid">
+                    <div class="coupon" onclick="claimCoupon(this)"><h4>Vale-Abraço Apertado</h4><small>Sem limite de tempo e com muito carinho.</small><span class="coupon-status">Disponível</span></div>
+                    <div class="coupon" onclick="claimCoupon(this)"><h4>Vale-Filme Juntos</h4><small>Você escolhe o filme (mesmo que eu não conheça).</small><span class="coupon-status">Disponível</span></div>
+                    <div class="coupon" onclick="claimCoupon(this)"><h4>Vale-Doce Favorito</h4><small>Para adoçar ainda mais o seu dia.</small><span class="coupon-status">Disponível</span></div>
+                    <div class="coupon" onclick="claimCoupon(this)"><h4>Vale-Beijo Ilimitado</h4><small>Válido todos os dias, a qualquer hora.</small><span class="coupon-status">Disponível</span></div>
+                </div>
+            </section>
+
+            <section class="card fade-in">
+                <h2>Quando bater a saudade...</h2>
+                <button class="secondary-btn" id="hugBtn">Preciso de um abraço agora</button>
+                <div id="hugMessage" class="hidden"></div>
+            </section>
+
+            <section class="card gift-card fade-in">
+                <h2>Sobre este presente...</h2>
+                <p>Eu sei que esse site pode não ser nada demais, não é um presente caro ou algo gigante que vem embrulhado numa caixa bonita. Mas eu queria que você soubesse que <strong>eu me esforcei de verdade para fazer cada detalhe disso aqui</strong>.</p>
+                <p>Pensei nas cores que mais combinam com a gente, coloquei os lírios que você tanto gosta e escrevi cada linha com o coração aberto, querendo te arrancar pelo menos um sorriso hoje. Pode ser simples, mas foi feito totalmente pensando em você.</p>
+            </section>
+        </div>
+
+        <footer>
+            Feito com muito carinho especialmente para o nosso dia 27/12/2026 💙
+            <div id="imgNotice" class="hidden">Dica: coloque <strong>image_dddbba.jpg</strong> na mesma pasta do <code>index.html</code> para ver a foto real dos lírios.</div>
+        </footer>
+    </div>
+
+    <script>
+        // Fallback automático caso a foto local não exista
+        document.querySelectorAll(".lily-photo").forEach((img) => {
+            img.addEventListener("error", () => {
+                img.style.display = "none";
+                const fallback = img.parentElement.querySelector(".lily-fallback");
+                if (fallback) fallback.classList.remove("hidden");
+                document.getElementById("imgNotice").classList.remove("hidden");
+            });
+        });
+
+        // Contador desde 27/06/2026
+        const startDate = new Date("2026-06-27T00:00:00").getTime();
+        function updateCounter() {
+            const diff = Date.now() - startDate;
+            if (diff > 0) {
+                document.getElementById("days").textContent = Math.floor(diff / 86400000);
+                document.getElementById("hours").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+                document.getElementById("minutes").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+                document.getElementById("seconds").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+            }
+        }
+        setInterval(updateCounter, 1000);
+        updateCounter();
+
+        // Constelações (edite PRIMEIRA_CONVERSA_DATA para o dia exato em que vocês começaram a falar)
+        const PRIMEIRA_CONVERSA_DATA = "2026-06-15";
+        const FIRST_KISS_DATA = "2026-07-10";
+
+        function formatDateBR(isoDate) {
+            const [y, m, d] = isoDate.split("-");
+            return `${d} / ${m} / ${y}`;
+        }
+        document.getElementById("firstTalkLabel").textContent = formatDateBR(PRIMEIRA_CONVERSA_DATA);
+
+        function seededRandom(seedStr) {
+            let h = 2166136261;
+            for (let i = 0; i < seedStr.length; i++) {
+                h ^= seedStr.charCodeAt(i);
+                h = Math.imul(h, 16777619);
+            }
+            return function () {
+                h += 0x6d2b79f5;
+                let t = Math.imul(h ^ (h >>> 15), 1 | h);
+                t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+                return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
+        }
+
+        function createConstellation(canvasId, seedDate, shapePoints, edges) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext("2d");
+            const rand = seededRandom(seedDate);
+
+            const bgStars = Array.from({ length: 42 }, () => ({
+                x: rand() * canvas.width,
+                y: rand() * canvas.height,
+                r: rand() * 1.3 + 0.4,
+                phase: rand() * Math.PI * 2
+            }));
+
+            const stars = shapePoints.map(([nx, ny, label]) => ({
+                x: nx * canvas.width,
+                y: ny * canvas.height,
+                label
+            }));
+
+            let pointer = { x: -999, y: -999 };
+            let glow = 0.35;
+            let activeStar = null;
+
+            function updatePointer(e) {
+                const rect = canvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                pointer.x = ((clientX - rect.left) / rect.width) * canvas.width;
+                pointer.y = ((clientY - rect.top) / rect.height) * canvas.height;
+                glow = 1;
+                activeStar = stars.find((s) => Math.hypot(s.x - pointer.x, s.y - pointer.y) < 18) || null;
+            }
+
+            canvas.addEventListener("mousemove", updatePointer);
+            canvas.addEventListener("touchmove", updatePointer, { passive: true });
+            canvas.addEventListener("mouseleave", () => {
+                pointer.x = -999;
+                pointer.y = -999;
+                activeStar = null;
+            });
+
+            function draw(t) {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                glow += (0.35 - glow) * 0.03;
+
+                // Estrelas de fundo
+                bgStars.forEach((s) => {
+                    const alpha = 0.25 + 0.45 * (0.5 + 0.5 * Math.sin(t * 0.002 + s.phase));
+                    ctx.fillStyle = `rgba(191, 227, 255, ${alpha.toFixed(2)})`;
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                // Linhas da constelação
+                ctx.strokeStyle = `rgba(120, 198, 255, ${(0.32 + glow * 0.45).toFixed(2)})`;
+                ctx.lineWidth = 1.4;
+                edges.forEach(([a, b]) => {
+                    ctx.beginPath();
+                    ctx.moveTo(stars[a].x, stars[a].y);
+                    ctx.lineTo(stars[b].x, stars[b].y);
+                    ctx.stroke();
+                });
+
+                // Estrelas principais
+                stars.forEach((s, idx) => {
+                    const pulse = 1 + 0.2 * Math.sin(t * 0.003 + idx);
+                    const isHover = activeStar === s;
+                    ctx.fillStyle = isHover ? "#fff7d6" : "#e6f4ff";
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, (isHover ? 4.4 : 2.8) * pulse, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.strokeStyle = `rgba(78, 168, 222, ${(0.25 + glow * 0.45).toFixed(2)})`;
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, 7.5 * pulse, 0, Math.PI * 2);
+                    ctx.stroke();
+                });
+
+                if (activeStar && activeStar.label) {
+                    ctx.font = "600 11px Montserrat, sans-serif";
+                    ctx.fillStyle = "#bfe3ff";
+                    ctx.textAlign = "center";
+                    ctx.fillText(activeStar.label, activeStar.x, Math.max(16, activeStar.y - 12));
+                }
+
+                requestAnimationFrame(draw);
+            }
+            requestAnimationFrame(draw);
+        }
+
+        // Constelação 1: Primeiro papo (formato de arco/mensagem ascendente)
+        createConstellation(
+            "skyFirstTalk",
+            PRIMEIRA_CONVERSA_DATA,
+            [
+                [0.18, 0.74, "Oi"],
+                [0.34, 0.56, "Curiosidade"],
+                [0.52, 0.62, "Papo"],
+                [0.68, 0.38, "Conexão"],
+                [0.84, 0.24, "Início"]
+            ],
+            [[0, 1], [1, 2], [2, 3], [3, 4]]
+        );
+
+        // Constelação 2: Primeiro beijo - 10/07/2026 (formato de coração estrelado)
+        createConstellation(
+            "skyFirstKiss",
+            FIRST_KISS_DATA,
+            [
+                [0.50, 0.82, "10/07"],
+                [0.24, 0.54, "Calma"],
+                [0.18, 0.30, "Olhar"],
+                [0.36, 0.20, "Coração"],
+                [0.50, 0.34, "Beijo"],
+                [0.64, 0.20, "Paz"],
+                [0.82, 0.30, "Nosso"],
+                [0.76, 0.54, "Sempre"]
+            ],
+            [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 0]]
+        );
+
+        document.getElementById("openLetterBtn").addEventListener("click", (e) => {
+            e.target.style.display = "none";
+            document.getElementById("surpriseContent").classList.remove("hidden");
+        });
+
+        const reasons = [
+            "O seu sorriso consegue melhorar qualquer dia meu em segundos.",
+            "A paz que eu sinto só de estar perto de você e te abraçar.",
+            "O jeito carinhoso e único com que você cuida de mim.",
+            "Cada risada boba que a gente dá junto sem motivo nenhum.",
+            "Porque você me faz querer ser uma pessoa melhor todos os dias.",
+            "O seu olhar e a forma como você ilumina qualquer lugar.",
+            "Porque até os momentos simples ficam incríveis quando é com você."
+        ];
+        let reasonIndex = 0;
+        document.getElementById("nextReasonBtn").addEventListener("click", () => {
+            document.getElementById("reasonText").textContent = `"${reasons[reasonIndex]}"`;
+            reasonIndex = (reasonIndex + 1) % reasons.length;
+        });
+
+        const quizData = [
+            { q: "Que dia a gente completou 6 meses juntos?", options: ["27/11/2026", "27/12/2026", "15/12/2026"], answer: 1 },
+            { q: "O que mais combina com esse site (e com você)?", options: ["Azul e lírios", "Verde e cactos", "Cinza e concreto"], answer: 0 },
+            { q: "Quem é a pessoa mais especial da minha vida?", options: ["Você 💙", "Com certeza você", "Todas as alternativas"], answer: 2 }
+        ];
+        let quizIndex = 0;
+
+        function loadQuiz() {
+            const qEl = document.getElementById("quizQuestion");
+            const optEl = document.getElementById("quizOptions");
+            const feedEl = document.getElementById("quizFeedback");
+            feedEl.textContent = "";
+
+            if (quizIndex >= quizData.length) {
+                qEl.textContent = "Você acertou tudo! Obrigado por esses 6 meses incríveis 💙";
+                optEl.innerHTML = "";
+                return;
+            }
+
+            const current = quizData[quizIndex];
+            qEl.textContent = current.q;
+            optEl.innerHTML = "";
+
+            current.options.forEach((opt, i) => {
+                const btn = document.createElement("button");
+                btn.className = "quiz-btn";
+                btn.textContent = opt;
+                btn.onclick = () => {
+                    if (i === current.answer) {
+                        btn.classList.add("correct");
+                        feedEl.textContent = "Acertou! 💙";
+                        quizIndex++;
+                        setTimeout(loadQuiz, 900);
+                    } else {
+                        btn.classList.add("wrong");
+                        feedEl.textContent = "Quase! Tenta outra opção.";
+                    }
+                };
+                optEl.appendChild(btn);
+            });
+        }
+        loadQuiz();
+
+        function claimCoupon(el) {
+            el.classList.toggle("claimed");
+            const badge = el.querySelector(".coupon-status");
+            badge.textContent = el.classList.contains("claimed") ? "Resgatado ✓" : "Disponível";
+        }
+
+        const hugMessages = [
+            "Fecha os olhos um pouquinho e imagina que eu tô te dando o abraço mais apertado do mundo agora. Eu te amo!",
+            "Se o dia estiver difícil, lembra que você nunca tá sozinha. Eu tô sempre torcendo por você e do seu lado.",
+            "Saudade boa é aquela que dá vontade de ficar ainda mais tempo junto. Já já a gente se vê 💙"
+        ];
+        let hugIndex = 0;
+        document.getElementById("hugBtn").addEventListener("click", () => {
+            const box = document.getElementById("hugMessage");
+            box.textContent = hugMessages[hugIndex];
+            box.classList.remove("hidden");
+            hugIndex = (hugIndex + 1) % hugMessages.length;
+        });
+    </script>
+</body>
+</html>
